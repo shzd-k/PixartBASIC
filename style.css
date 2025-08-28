@@ -196,3 +196,8 @@ canvas{
         border-radius: 5px;
     }
 }
+
+#GLIDE{
+    top: 40px;
+    opacity: 0.5;
+}

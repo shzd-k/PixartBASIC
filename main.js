@@ -30,19 +30,31 @@ function setResolution( res ){
     Instantiate()
 }
 function Instantiate(){
-    EDITOR.ProjectCreated = true
-    App.Views.EditorView.style.display = 'flex'
-    App.Views.HomeView.style.display   = 'none'
-    EDITOR.CANVAS.style.height = EDITOR.CANVAS.clientHeight - (EDITOR.CANVAS.clientHeight%EDITOR.Resolution)
-    EDITOR.CANVAS.style.width= EDITOR.CANVAS.clientWidth - (EDITOR.CANVAS.clientWidth%EDITOR.Resolution)
-    EDITOR.CANVAS.width =   EDITOR.CANVAS.clientWidth
-    EDITOR.CANVAS.height =  EDITOR.CANVAS.clientHeight
+    EDITOR.ProjectCreated = true;
+    App.Views.EditorView.style.display = 'flex';
+    App.Views.HomeView.style.display   = 'none';
 
-    let ctx = EDITOR.CANVAS.getContext('2d')
-    ctx.fillStyle = 'white'
-    ctx.fillRect( 0 , 0 , EDITOR.CANVAS.width , EDITOR.CANVAS.height)
+    // 1. Get the smaller of width/height from viewport
+    let canvasSize = Math.floor(window.innerHeight * 0.7); // 70vh in pixels
 
+    // 2. Make it divisible by Resolution
+    canvasSize = canvasSize - (canvasSize % EDITOR.Resolution);
+
+    // 3. Set canvas width/height in pixels
+    EDITOR.CANVAS.width  = canvasSize;
+    EDITOR.CANVAS.height = canvasSize;
+
+    // 4. Also update CSS to match (optional)
+    EDITOR.CANVAS.style.width  = canvasSize + "px";
+    EDITOR.CANVAS.style.height = canvasSize + "px";
+
+    let ctx = EDITOR.CANVAS.getContext('2d');
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, EDITOR.CANVAS.width, EDITOR.CANVAS.height);
+
+    DrawGRID();
 }
+
 
 
 EDITOR.CANVAS.addEventListener('click' , (e => {
@@ -153,3 +165,43 @@ document.getElementById("download").addEventListener('click', () => {
     // Clean up (optional)
     link.remove();
 })
+
+
+function DrawGRID() {
+     let tileSize = Math.floor(EDITOR.CANVAS.width/ EDITOR.Resolution) 
+    let ctx = EDITOR.CANVAS.getContext('2d');
+    ctx.strokeStyle = 'black';   // ✅ fixed
+
+
+    for(i= 0; i < EDITOR.Resolution ; i++){
+        ctx.moveTo(tileSize * i, 0);
+        ctx.lineTo(tileSize * i, EDITOR.CANVAS.width)
+        
+        ctx.moveTo(0 , tileSize * i);
+        ctx.lineTo( EDITOR.CANVAS.width , tileSize*i)
+    }
+    ctx.stroke();
+}
+
+
+// let GLIDE_STATE = false
+// document.getElementById('GLIDE').addEventListener('click', () => {
+//     GLIDE_STATE = !GLIDE_STATE
+//     document.getElementById("GLIDE").style.opacity = GLIDE_STATE ? 1 : 0.5
+// })
+
+// EDITOR.CANVAS.addEventListener('mousemove' , (e) => {
+//     if( GLIDE_STATE ){
+//         let rect = EDITOR.CANVAS.getBoundingClientRect()
+//     let ctx = EDITOR.CANVAS.getContext('2d')
+//     let X = e.clientX - rect.left
+//     let Y = e.clientY - rect.top
+//     ctx.fillStyle = PENCOLOR
+//     let tileSize = Math.floor(EDITOR.CANVAS.width/ EDITOR.Resolution) 
+//     X = X - (X%tileSize)
+//     Y = Y - (Y%tileSize)
+//     ctx.fillRect(X , Y  , tileSize , tileSize)
+//     e.preventDefault()
+//     }
+// })
+
