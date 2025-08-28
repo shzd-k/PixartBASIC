@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    overflow: hidden;
+    box-sizing: border-box;
+    color: white;
+
+     font-family: "Chakra Petch", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+body{
+    height: 100dvh;
+    width: 100%;
+}
+
+section{
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+canvas{
+    background: black;
+    border: 1px solid gray;
+}
+
+
+
+
+
+
+:root{
+    --theme-high: cyan;
+}
+
+
+
+
+#EditorView{
+    display: none;
+    background-color: #0a0a0a;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-direction: column;
+}
+#HomeView{
+    background-color: black;
+    flex-direction: column;
+    gap: 40px;
+}
+
+
+#HomeView > #HomeView-input-ratio
+{
+    display: flex;
+    position: relative;
+    justify-self: start;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    border: 1px solid grey;
+    overflow: visible;
+    border-radius: 10px;
+
+}
+#HomeView > h1{
+    position: absolute;
+    bottom: 0;
+    transform: translateY(-100%);
+    left: auto;
+    right: auto;
+    background-color: gray;
+    color: black;
+    padding: 10px;
+    padding-inline: 20px;
+    border-radius: 20px;
+    font-size: 15px;
+}
+.div-title{
+    position: absolute;
+    top: 0;
+    left:20px;
+    transform: translateY(-50%);
+    background-color: black;
+    color: gray;
+}
+#HomeView > #HomeView-input-ratio > ul{
+    display: flex;
+    justify-content: space-evenly;
+    height: max-content;
+    width: 100%;
+}
+
+li:hover{
+    color: var(--theme-high);
+}
+ul:hover li:not(:hover){ opacity: 0.5;}
+
+
+canvas{
+    background-color: black;
+    aspect-ratio: 1/1;
+}
+
+#colorGrid{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    /* position: absolute; */
+    bottom: 0;
+    left: 50%;
+    background-color: grey;
+    height: 5vh;
+    border-radius: 1000px;
+    gap: 10px;
+    padding-inline: 10px;
+    overflow-x: scroll;
+    scrollbar-width: none;
+}
+#colorGrid > .color{
+    height: 80%;
+    border: 2px solid black;
+    border-radius: 50%;
+    aspect-ratio: 1/1;
+    background-color: antiquewhite;
+    color: black;
+    font-size: xx-large;
+    display: flex;
+
+    justify-content: center;align-items: center;
+    flex: 0 0 auto;
+}
+#CustomColorPicker{ border-radius: 10px;}
+
+
+
+
+
+
+
+
+
+@media (max-width : 700px){
+    #screen{
+        width: 90%;
+        aspect-ratio: 1/1;
+    }
+    #HomeView-input-ratio{
+        width: 80%;
+
+    }
+    ul{
+        flex-direction: column;
+    }
+    #colorGrid{
+        width: 80%;
+    }
+    
+    button{
+        background-color: white;
+        color: black;
+        border: 2px solid white;
+        padding-block: 5px;
+        padding-inline: 15px;
+        border-radius: 5px;
+    }
+}
+
+@media (min-width : 700px){
+    #screen{
+        height: 80dvh;
+    }
+     #HomeView-input-ratio{
+        width: 20%;
+    }
+    #colorGrid{
+        max-width: 30%;
+    }
+    button{
+        position: absolute;
+        top: 0;
+        left: 0;
+        background-color: white;
+        color: black;
+        border: 2px solid white;
+        padding-block: 5px;
+        padding-inline: 15px;
+        transform: translate(50% , 50%);
+        border-radius: 5px;
+    }
+}

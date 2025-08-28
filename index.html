@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixeArtStudio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <!-- home screen  -->
+    <section id="HomeView">
+        <div id="HomeView-input-ratio">
+            <h2 class="div-title"> Select Grid  </h2>
+            <ul>
+                <li onclick="setResolution(64)" id="res64">64x64</li>
+                <li onclick="setResolution(32)" id="res32">32x32</li>
+                <li onclick="setResolution(16)" id="res16">16x16</li>
+                <li onclick="setResolution(8)" id="res8">8x8</li>
+            </ul>
+        </div>
+
+    </section>
+
+
+
+
+
+    <!-- Editor sccreen -->
+    <section id="EditorView">
+        <canvas id="screen" ></canvas>
+        
+        <div id="colorGrid">
+        </div>
+
+
+        <button id="download"> SAVE </button>
+    </section>
+
+    <script src="main.js"></script>
+</body>
+</html>
